@@ -260,8 +260,8 @@ footer .h{color:var(--accent)}
 <noscript><div><img src="https://mc.yandex.ru/watch/111454361" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
 </head><body>
-<!-- Шторка с PIN: КП открывает только тот, кому менеджер прислал код. Код и ключ те же, что у главной
-     marketing.bureausuchkov.com: введенный раз, он открывает все страницы сайта в этом браузере.
+<!-- Шторка с PIN: КП открывает только тот, кому менеджер прислал код. Код для клиентов свой, не как у главной
+     marketing.bureausuchkov.com (решение Александра 02.12.2026): введенный раз, он открывает все КП в этом браузере, но не главную.
      Это защита от случайных людей, а не от того, кто полезет в код: страница лежит в публичном репозитории. -->
 <div id="bsGate" style="position:fixed;inset:0;z-index:2147483000;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;padding:24px">
   <form id="bsGateForm" style="text-align:center;max-width:320px;width:100%">
@@ -275,10 +275,10 @@ footer .h{color:var(--accent)}
 </div>
 <script>
 (function(){
-  var KEY='bsGate2026', gate=document.getElementById('bsGate');
+  var KEY='bsGateKP', gate=document.getElementById('bsGate');
   try{ if(localStorage.getItem(KEY)==='ok'){gate.remove();return;} }catch(e){}
   document.body.style.overflow='hidden';
-  var HASH='55fbbb9de6c380e13013f7f7621cfafdc939fe87c1b0af1cc425aa18f3744dec';
+  var HASH='3ea87a56da3844b420ec2925ae922bc731ec16a4fc44dcbeafdad49b0e61d39c';
   var form=document.getElementById('bsGateForm'), pin=document.getElementById('bsGatePin'), err=document.getElementById('bsGateErr');
   setTimeout(function(){pin.focus();},0);
   form.addEventListener('submit',function(e){
