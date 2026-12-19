@@ -5,9 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>стоимость лида и сделки 2026 · бенчмарк-отчёт · Бюро Сучкова</title>
-<meta name="description" content="бенчмарки стоимости лида, сделки и CAC по каналам для девелоперов 2026: воронка-норма, атрибуция и рычаги снижения цены сделки.">
+<meta name="description" content="Сколько стоят целевой лид и сделка у застройщика. Бенчмарки по каналам, конверсия в договор, формулы расчёта, периоды и выборки исследований.">
 <meta property="og:title" content="стоимость лида и сделки 2026 — бенчмарк-отчёт для девелоперов">
-<meta property="og:description" content="сколько стоят лид и сделка по каналам, какая воронка считается нормой и где деньги утекают тише всего — сверьте свои цифры с рынком.">
+<meta property="og:description" content="Сравните стоимость лида, конверсию в продажу и сроки сделки по каналам. К каждому показателю есть источник и период наблюдений.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://marketing.bureausuchkov.com/leads/benchmark">
 <meta name="twitter:card" content="summary_large_image">
@@ -48,6 +48,8 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:.98;letter-spacing:-2px;margin:0
 .stat.dn .n{color:var(--coral-dk)}.stat.up .n{color:var(--blue)}
 .stat .l{font-size:12px;color:var(--b60);margin-top:6px;line-height:1.25}
 .src{font-size:12px;color:var(--gray-dark);margin-top:10px}
+.stats a,.src a,.tbl a,.cc a,.sec-d a,.meth a{color:var(--blue);text-underline-offset:2px}
+.fs a{color:inherit;text-underline-offset:2px}
 .section{margin-top:48px}
 .sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
 .sec-h .num{font-size:14px;font-weight:600;color:var(--coral)}
@@ -145,7 +147,7 @@ footer{margin-top:30px;font-size:12.5px;color:var(--b60);line-height:1.5}
 @media print{.tgrow{display:none}}
 .brandlink{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"стоимость лида и сделки 2026 · бенчмарк-отчёт · Бюро Сучкова","author":{"@type":"Person","@id":"https://suchkov.blog/#person","name":"Александр Сучков","alternateName":"Саша Сучков","url":"https://suchkov.blog"},"publisher":{"@type":"Organization","name":"Бюро Сучкова","url":"https://bureausuchkov.com"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"стоимость лида и сделки 2026 · бенчмарк-отчёт · Бюро Сучкова","author":{"@type":"Person","@id":"https://suchkov.blog/#person","name":"Александр Сучков","alternateName":"Саша Сучков","url":"https://suchkov.blog"},"publisher":{"@type":"Organization","name":"Бюро Сучкова","url":"https://bureausuchkov.com"},"citation":["https://novostroikino.ru/questions/lidogeneratsiya-dlya-zastroyshchikov-kanaly-i-stoimost-lida-v-2026-godu/","https://artsofte.digital/experience/est-li-prodazhi-s-kanalov-bystroj-lidogeneracii","https://blog.profitbase.ru/pochiemu-rost-prodazh-novostroiek-nie-oznachaiet-vosstanovlieniie-sprosa-dannyie-profitbase-po-1-6-millionov-lidov/","https://blog.profitbase.ru/content/images/2026/07/-----15.PNG","https://www.sostav.ru/publication/pochemu-pokupatel-ne-perekhodit-k-vstreche-84979.html","https://digitaldeveloper.ru/news/marketing-sales/mezhdu-marketingom-i-brokerami-insaiti-r","https://www.sostav.ru/blogs/283843/80237"]}</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -163,89 +165,88 @@ footer{margin-top:30px;font-size:12.5px;color:var(--b60);line-height:1.5}
 
   <div class="brandrow">
     <a class="brandlink" href="https://bureausuchkov.com/" target="_blank" rel="noopener"><svg class="mk" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 0 0 L 0 17.078 C 0.639 17.793 1.392 18.357 2.182 18.846 C 8.652 22.533 26.52 18.245 37.467 15.085 L 0 40.213 L 0 60 L 19.787 60 L 44.915 22.533 C 41.718 33.48 37.467 51.348 41.154 57.818 C 41.605 58.646 42.207 59.398 42.922 60 L 60 60 L 60 0 L 0 0 Z" fill="#171AD9"/></svg>
-    <span class="wm">Бюро&nbsp;Сучкова</span></a><span class="spacer"></span><span class="meta">бенчмарк-отчёт · q2–q3 2026</span>
+    <span class="wm">Бюро&nbsp;Сучкова</span></a><span class="spacer"></span><span class="meta">бенчмарк-отчёт · обзор 2026</span>
   </div>
 
   <div class="kicker">аналитика бюро · для собственников, коммерческих и маркетологов девелопера</div>
   <h1>стоимость лида и сделки — 2026</h1>
-  <p class="lead">бенчмарки стоимости привлечения в жилом девелопменте: лид, целевой лид, сделка — по каналам и стадиям воронки. собрано из докладов форума «Движение» (июнь 2026, 209 докладов, датасеты до 1,6 млн лидов) и открытой рыночной аналитики. отчёт читается сверху вниз: <b>сколько стоит лид → где воронка его теряет → во что реально обходится сделка → что чинить первым</b>. сверяйте свои цифры по ходу — разница со средним и есть ваш потенциал. в конце — самодиагностика из 7 вопросов с вердиктом по вашей воронке.</p>
+  <p class="lead">сколько застройщик платит за обращение и сколько — за подписанный договор? собрали данные по новостройкам из открытых исследований и докладов форума «Движение». у каждого показателя свой период и своя выборка. в конце — семь вопросов для проверки вашей воронки.</p>
 
   <div class="shift">
     <div class="l">главный вывод отчёта</div>
-    <p>лид подорожал ×1,5–2, но проблема не в цене лида: <span class="u">рынок платит всё больше за вход в воронку, которая теряет клиента внутри</span>. сделку удешевляют не скидки на трафик, а конверсия и атрибуция.</p>
+    <p>сравните два канала на простом примере. целевой лид за 12&nbsp;000&nbsp;₽ при конверсии в договор 5% обходится в 240&nbsp;000&nbsp;₽ за продажу. лид за 18&nbsp;000&nbsp;₽ при конверсии 10% — в 180&nbsp;000&nbsp;₽. <span class="u">во втором канале каждый лид дороже, а сделка дешевле на 60&nbsp;000&nbsp;₽.</span></p>
   </div>
 
   <div class="stats">
-    <div class="stat dn"><div class="n">×1,5–2</div><div class="l">рост стоимости лида за 2 года</div></div>
-    <div class="stat dn"><div class="n">12&#8288;–&#8288;20 тыс&nbsp;₽</div><div class="l">целевой лид первички (масс-сегмент)</div></div>
-    <div class="stat dn"><div class="n">160&#8288;–&#8288;220 тыс&nbsp;₽</div><div class="l">сделка (CAC) в холодных digital-каналах</div></div>
-    <div class="stat dn"><div class="n">58&nbsp;379&nbsp;₽</div><div class="l">целевое обращение в премиуме Москвы (+88% г/г)</div></div>
-    <div class="stat dn"><div class="n">44→32%</div><div class="l">конверсия в целевой лид (до/после отмены льготной)</div></div>
-    <div class="stat up"><div class="n">6,9→15,2%</div><div class="l">конверсия лид→сделка после пересборки воронки (кейс)</div></div>
+    <div class="stat dn"><div class="n">12 500 ₽</div><div class="l">целевой лид из поиска Яндекса · комфорт, <a href="#cpl">2025</a></div></div>
+    <div class="stat dn"><div class="n">18 000 ₽</div><div class="l">целевой лид из РСЯ · комфорт, <a href="#cpl">2025</a></div></div>
+    <div class="stat dn"><div class="n">160–220 тыс&nbsp;₽</div><div class="l">реклама на одну продажу · 5 ЖК, <a href="#cpo">III кв. 2025</a></div></div>
+    <div class="stat dn"><div class="n">14%</div><div class="l">первичных звонков без ответа · <a href="#calls">февраль–май 2026</a></div></div>
+    <div class="stat up"><div class="n">5% и 9%</div><div class="l">лид → продажа, напрямую и через агентов · <a href="#sales">I кв. 2026</a></div></div>
+    <div class="stat up"><div class="n">50 дней</div><div class="l">от обращения до продажи · <a href="#cycle">апрель 2026</a></div></div>
   </div>
-  <div class="src">данные апрель–июнь 2026 · источники и методика — в конце отчёта</div>
+  <div class="src">издание 2026 года · <a href="#metodika">методика, выборки и ограничения</a> · <a href="diagnostika">рассчитать сценарий для своего ЖК</a></div>
 
   <div class="section">
     <div class="sec-h"><span class="num">01</span><h2>сколько стоит лид</h2></div>
-    <p class="sec-d">цены выросли на всех этажах воронки, а качество трафика упало: <b>70% лидов — холодный трафик</b> с конверсией в 1,5–2 раза ниже, до <b>50% digital-бюджета съедают боты</b>. мерьте себя по целевому лиду своего сегмента — «лид вообще» ничего не говорит.</p>
+    <p class="sec-d">для расчёта CPL разделите расходы канала на количество лидов за тот же период. сначала уточните, кого посчитали. один человек может позвонить три раза, пройти квалификацию один раз и купить квартиру через несколько месяцев.</p>
     <div class="tbl">
       <div class="tr hd"><div>показатель</div><div>бенчмарк</div><div>контекст</div></div>
-      <div class="tr"><div class="m">уникальный лид, первичка (масс)</div><div class="v">~3 500 ₽</div><div class="c">вырос ×1,5–2 за два года; «сырое» обращение до квалификации</div></div>
-      <div class="tr"><div class="m">целевой (квалифицированный) лид</div><div class="v">12 000–20 000 ₽</div><div class="c">после отсева ботов, нецелевых и дублей; главная рабочая метрика</div></div>
-      <div class="tr"><div class="m">целевое обращение, премиум Москва</div><div class="v">58 379 ₽</div><div class="c"><b>+88% за год</b> — премиум дорожает быстрее всех (Sostav)</div></div>
-      <div class="tr"><div class="m">конверсия обращения в целевой лид</div><div class="v">44% → 32%</div><div class="c">до/после отмены льготной ипотеки; каждый третий рубль лидгена не доходит даже до квалификации (Artsofte)</div></div>
-      <div class="tr"><div class="m">классифайды, тарифы Москва</div><div class="v">+70–93%</div><div class="c">за два года, ≥6 повышений; агентские затраты на классифайды ~<b>400 тыс ₽/мес</b> — «налог на возможность работать» (Движение.ру)</div></div>
-      <div class="tr"><div class="m">боты и фрод</div><div class="v">до 50%</div><div class="c">доля digital-бюджета (Sostav); минимум 247 млн ₽ заработали фродопроизводители за 2025–2026 (Smartis, скоринг «Антифрод»)</div></div>
+      <div class="tr"><div class="m">первое обращение на первичном рынке</div><div class="v">2 200 → 3 500 ₽</div><div class="c">2022 и 2024 годы, Россия. рост на 59% за два года по данным <a href="https://novostroikino.ru/questions/lidogeneratsiya-dlya-zastroyshchikov-kanaly-i-stoimost-lida-v-2026-godu/">«Новостройкино»</a>. это историческое сравнение.</div></div>
+      <div class="tr" id="cpl"><div class="m">целевой лид из поиска Яндекса</div><div class="v">12 500 ₽</div><div class="c">комфорт-класс, 2025 год. <a href="https://novostroikino.ru/questions/lidogeneratsiya-dlya-zastroyshchikov-kanaly-i-stoimost-lida-v-2026-godu/">«Новостройкино»</a> приводит отдельно цену первого обращения из поиска — 3 100 ₽.</div></div>
+      <div class="tr"><div class="m">целевой лид из рекламной сети Яндекса (РСЯ)</div><div class="v">18 000 ₽</div><div class="c">комфорт-класс, 2025 год. <a href="https://novostroikino.ru/questions/lidogeneratsiya-dlya-zastroyshchikov-kanaly-i-stoimost-lida-v-2026-godu/">в том же обзоре</a> первичное обращение из РСЯ стоит 4 000 ₽.</div></div>
+      <div class="tr"><div class="m">целевой лид из VK Рекламы</div><div class="v">15 000 ₽</div><div class="c">таргетированная реклама, комфорт-класс, 2025 год. <a href="https://novostroikino.ru/questions/lidogeneratsiya-dlya-zastroyshchikov-kanaly-i-stoimost-lida-v-2026-godu/">«Новостройкино»</a> оценивает первичное обращение в 2 900 ₽.</div></div>
+      <div class="tr"><div class="m">целевое обращение в премиум-классе Москвы</div><div class="v">58 379 ₽</div><div class="c">оценка из <a href="https://www.sostav.ru/blogs/283843/80237">блога Semantiqo на Sostav от 18 марта 2026 года</a>. период замера, число ЖК и критерии отбора не указаны. для планирования бюджета этой цифры недостаточно.</div></div>
     </div>
   </div>
 
   <div class="section">
     <div class="sec-h"><span class="num">02</span><h2>от лида к сделке: где воронка теряет деньги</h2></div>
-    <p class="sec-d">сделать лид дешевле почти невозможно — цену входа диктует рынок. выигрывает тот, кто не теряет уже оплаченного клиента: путь к покупке — <b>51 касание, 67% выбирают дольше 90 дней</b> (Циан × Smartis), и на каждом стыке воронки — потери. ниже — нормы стадий и главные утечки.</p>
+    <p class="sec-d">отдельно проверяйте, как отдел продаж отвечает на звонки и сколько лидов заканчиваются сделкой. в исследованиях ниже считали разные группы клиентов. перемножать эти проценты нельзя.</p>
     <div class="fun">
-      <div class="fs f1"><div><div class="n">обращение → целевой лид</div><div class="d">утечка: боты, нецелевые, «дешёвый лид ≠ сделка»</div></div><div class="d">рынок: конверсия в целевой лид упала 44→32% после отмены льготной ипотеки (Artsofte). если у вас ниже 30% — ищите проблему в каналах или квалификации</div><div class="k">ориентир&nbsp;Бюро&nbsp;≥&nbsp;35–40%</div></div>
-      <div class="fs f2"><div><div class="n">лид → разговор</div><div class="d">утечка: скорость и дисциплина контакта</div></div><div class="d">только <b>11% застройщиков перезвонили</b> по пропущенному; до разговора доходит 47% обратных звонков (Яндекс Недвижимость, 219 226 звонков). самая дешёвая починка во всей воронке</div><div class="k">89% теряют тут</div></div>
-      <div class="fs f3"><div><div class="n">разговор → встреча/бронь</div><div class="d">утечка: скрипт, ToV, работа с возражениями-2026</div></div><div class="d">сильный ToV даёт <b>+85% к записи</b> на встречу, сильный CTA → 96% записей (Яндекс Недвижимость). агент доводит встречу до брони за 5 дней, свой ОП — за 11,4 (Profitbase)</div><div class="k">×1,85 на ToV</div></div>
-      <div class="fs f4"><div><div class="n">лид → сделка (сквозная)</div><div class="d">итоговая метрика воронки</div></div><div class="d">прямой канал ~<b>5%</b>, агентский ~<b>9%</b> (Profitbase, 219 застройщиков, 1,6 млн лидов). пересборка воронки с ИИ-тренером: <b>6,9→15,2%</b> (РАЗУМ)</div><div class="k">5–9%&nbsp;·&nbsp;цель&nbsp;12%+</div></div>
+      <div class="fs f1" id="calls"><div><div class="n">входящий звонок → ответ</div><div class="d">февраль–май 2026</div></div><div class="d"><a href="https://www.sostav.ru/publication/pochemu-pokupatel-ne-perekhodit-k-vstreche-84979.html">Яндекс Недвижимость</a> изучила 219 226 первичных звонков по новостройкам. на каждый седьмой звонок в отделе продаж не ответили.</div><div class="k">14% без ответа</div></div>
+      <div class="fs f2"><div><div class="n">пропущенный → перезвон</div><div class="d">тестовые звонки, 2026</div></div><div class="d">в отдельной проверке <a href="https://www.sostav.ru/publication/pochemu-pokupatel-ne-perekhodit-k-vstreche-84979.html">Яндекс Недвижимости</a> по единому сценарию сделали 382 звонка. перезвон зафиксировали в 11% случаев. это контрольная проверка, у неё свой знаменатель.</div><div class="k">11% перезвонов</div></div>
+      <div class="fs f3"><div><div class="n">встреча → бронь</div><div class="d">январь–апрель 2026</div></div><div class="d">по <a href="https://blog.profitbase.ru/pochiemu-rost-prodazh-novostroiek-nie-oznachaiet-vosstanovlieniie-sprosa-dannyie-profitbase-po-1-6-millionov-lidov/">данным Profitbase</a>, от встречи до брони в прямом канале проходило в среднем 5 дней, через агента — 11,4 дня.</div><div class="k">5 и 11,4 дня</div></div>
+      <div class="fs f4" id="sales"><div><div class="n">лид → продажа</div><div class="d">I квартал 2026</div></div><div class="d"><a href="https://blog.profitbase.ru/content/images/2026/07/-----15.PNG">график Profitbase</a> даёт 5% для прямых продаж и 9% для агентских. база расчёта — лиды соответствующего канала. отдельного показателя для квалифицированных лидов на графике нет.</div><div class="k">5% и 9%</div></div>
     </div>
   </div>
 
   <div class="section">
     <div class="sec-h"><span class="num">03</span><h2>сколько стоит сделка — по каналам</h2></div>
-    <p class="sec-d">считать канал по цене лида — ошибка: смотрите на <b>полную стоимость сделки со скрытыми расходами</b>. и помните: реклама участвует в <b>65–81% сделок</b> при post-view-атрибуции, хотя «по последнему клику» видно только 38% (Циан × Smartis) — last click врёт.</p>
+    <p class="sec-d">начните с рекламных расходов на одну продажу. отдельно прибавьте комиссии и расходы на привлечение, которые не вошли в рекламный бюджет. если рекламу и работу агента оплатили за одного покупателя, у вас по-прежнему одна сделка.</p>
     <div class="chan">
-      <div class="cc"><div class="t">холодный digital (контекст, таргет)</div><div class="cac">160–220 тыс ₽ <span>/ сделка</span></div><div class="d">масс-сегмент; долгий прогрев: 70% трафика холодные, конверсия в 1,5–2 раза ниже тёплых.</div><div class="hid"><b>скрытое:</b> боты до 50% бюджета + слепая атрибуция — часть сделок припишут другим каналам</div></div>
-      <div class="cc"><div class="t">классифайды</div><div class="cac">≈400 тыс ₽ <span>/ мес фикс</span></div><div class="d">обязательный канал-«налог»: тарифы +70–93% за два года, ≥6 повышений. работает на охват и на агентов.</div><div class="hid"><b>скрытое:</b> неуправляемая цена: повышения тарифов не согласуют с вашим бюджетом</div></div>
-      <div class="cc"><div class="t">агентский канал</div><div class="cac">~420 тыс ₽ <span>комиссия 3,5% × 12 млн</span></div><div class="d">конвертит вдвое лучше прямого (~9% vs ~5%) и быстрее (5 дней vs 11,4 до брони). комиссия выросла 2,6→3,5%, премиум 4–4,5%.</div><div class="hid"><b>скрытое:</b> двойная оплата — <b>36% «агентских» сделок</b> начались с вашей рекламы (Smartis / СК10): платите и за лид, и за комиссию</div></div>
-      <div class="cc"><div class="t">премиум и высокий чек</div><div class="cac">625 тыс ₽ <span>/ сделка (кейс РКС)</span></div><div class="d">ориентир по высокому чеку — кейс РКС Девелопмент: CPL 58 139 ₽, CR 9,3%, цикл 9 дней. сам премиум дорожает быстрее рынка: +88% к целевому обращению за год (Sostav).</div><div class="hid"><b>скрытое:</b> сделка в премиуме удлинилась 45→75 дней, 62% срывов — на проверках (ELEMENT)</div></div>
-      <div class="cc"><div class="t">бренд (накопленный эффект)</div><div class="cac">каждая 4-я <span>продажа</span></div><div class="d">«каждая четвёртая продажа обеспечивается накопленным эффектом бренда»; вклад маркетинга с учётом бренда — до 28% (ORO).</div><div class="hid"><b>скрытое (наоборот):</b> брендформанс снижает CPL всех остальных каналов — эффект, который last click не видит</div></div>
-      <div class="cc"><div class="t">органика: SEO и AI-выдача</div><div class="cac">длинный <span>горизонт</span></div><div class="d">60% сессий с AI-ответом заканчиваются без перехода на сайт (SparkToro); зато AI-трафик конвертит ×4 против органики (Semrush).</div><div class="hid"><b>скрытое:</b> кто не виден в AI-выдаче — не существует для растущей доли спроса</div></div>
+      <div class="cc" id="cpo"><div class="t">VK Реклама и Яндекс Директ</div><div class="cac">160–220 тыс ₽ <span>/ продажа</span></div><div class="d"><a href="https://artsofte.digital/experience/est-li-prodazhi-s-kanalov-bystroj-lidogeneracii">Artsofte Digital</a>, III квартал 2025 года, пять ЖК комфорт-класса. рекламу показывали холодной аудитории, 90% трафика вели на лид-формы, квизы и чат-лендинги.</div><div class="hid">состав расходов помимо рекламы не раскрыт. полную стоимость привлечения покупателя (CAC) придётся считать отдельно.</div></div>
+      <div class="cc"><div class="t">агентский канал</div><div class="cac">420 тыс ₽ <span>/ продажа</span></div><div class="d">пример расчёта Бюро. за квартиру стоимостью 12 млн ₽ при комиссии 3,5% агенту заплатят 12 000 000 × 0,035 = 420 000 ₽.</div><div class="hid">цена квартиры и ставка условные. для сравнения подставьте сумму своей сделки и комиссию из договора.</div></div>
+      <div class="cc" id="cycle"><div class="t">срок от обращения до продажи</div><div class="cac">26 → 50 дней</div><div class="d"><a href="https://blog.profitbase.ru/pochiemu-rost-prodazh-novostroiek-nie-oznachaiet-vosstanovlieniie-sprosa-dannyie-profitbase-po-1-6-millionov-lidov/">Profitbase</a>, Россия. средний срок вырос с 26 дней в январе 2025 года до 50 дней в апреле 2026-го.</div><div class="hid">если разделить расходы апреля на апрельские сделки, часть покупателей могла прийти ещё зимой. сравните также продажи по месяцу первого обращения.</div></div>
+      <div class="cc"><div class="t">доля сделок через агентов</div><div class="cac">19,7 → 31,3%</div><div class="d"><a href="https://blog.profitbase.ru/pochiemu-rost-prodazh-novostroiek-nie-oznachaiet-vosstanovlieniie-sprosa-dannyie-profitbase-po-1-6-millionov-lidov/">Profitbase</a> сравнила I квартал 2025 и I квартал 2026 года. здесь в знаменателе все продажи застройщиков выборки.</div><div class="hid">сверьте, какую долю продаж вы относите к агентским, если первое обращение пришло напрямую.</div></div>
+      <div class="cc"><div class="t">участие рекламы в сделке</div><div class="cac">65,4% <span>· 455 ЖК</span></div><div class="d">в исследовании <a href="https://digitaldeveloper.ru/news/marketing-sales/mezhdu-marketingom-i-brokerami-insaiti-r">Smartis</a> за 2025 год и I квартал 2026 года учитывали все известные касания до сделки, в том числе просмотры рекламы без клика.</div><div class="hid">в одной сделке могут участвовать разные каналы. их доли в сумме могут превышать 100%.</div></div>
+      <div class="cc"><div class="t">ЖК с учётом просмотров рекламы</div><div class="cac">81,2% <span>· 140 ЖК</span></div><div class="d">та же метрика <a href="https://digitaldeveloper.ru/news/marketing-sales/mezhdu-marketingom-i-brokerami-insaiti-r">Smartis</a> за тот же период в подгруппе, где post-view работал с самого начала наблюдений.</div><div class="hid">разницу между выборками нельзя приписать настройке аналитики. касание с рекламой само по себе не доказывает, что она привела к покупке.</div></div>
     </div>
   </div>
 
   <div class="section">
-    <div class="sec-h"><span class="num">04</span><h2>пять рычагов: как платить за сделку меньше</h2></div>
-    <p class="sec-d">когда сделка стоит 160–220 тысяч, первый инстинкт — торговаться за трафик. данные форума говорят обратное: быстрее всего сделку удешевляет <b>ремонт воронки и атрибуции</b> — докупка трафика лишь масштабирует утечки. пять рычагов ниже — в порядке скорости окупаемости.</p>
+    <div class="sec-h"><span class="num">04</span><h2>пять проверок перед увеличением бюджета</h2></div>
+    <p class="sec-d">выберите один ЖК и месяц, по которому большинство клиентов уже решили, покупать ли квартиру. возьмите обращения этого месяца и проверьте, что с ними произошло дальше.</p>
     <div class="lev">
-      <div class="lv"><div class="i">1</div><div><div class="t">скорость и дисциплина контакта</div><div class="d">89% застройщиков не перезванивают — клиент уходит до разговора. регламент перезвона, контроль пропущенных, ИИ-анализ 100% звонков.</div><span class="eff">самая дешёвая починка: эффект за недели</span></div></div>
-      <div class="lv"><div class="i">2</div><div><div class="t">конверсия воронки на тех же лидах</div><div class="d">CJM: где теряется клиент между этапами; скрипты и возражения-2026 (эскроу, рассрочка, «вторичка дешевле» — реальный дисконт like-for-like всего <b>3,6–6,1%</b>, Циан); ИИ-тренер: кейс 6,9→15,2%.</div><span class="eff">эквивалент удвоения бюджета — без бюджета</span></div></div>
-      <div class="lv"><div class="i">3</div><div><div class="t">post-view-атрибуция и защита от двойной оплаты</div><div class="d">увидеть, где реально рождается сделка: 36% «агентских» прогреты вашей рекламой. пересчёт экономики каналов по полной стоимости сделки, а не по цене лида.</div><span class="eff">до 15 млн ₽/год на 100 сделках — только на двойной оплате</span></div></div>
-      <div class="lv"><div class="i">4</div><div><div class="t">сайт: 47 секунд на решение</div><div class="d">пользователь не изучает сайты — он их отсеивает; у 72% сайтов путь к лоту 4+ клика (idalite, 277 сайтов). по оценке Бюро, UX-аудит даёт +15–30% к конверсии сайта.</div><span class="eff">быстрый аудит → эффект на всём платном трафике</span></div></div>
-      <div class="lv"><div class="i">5</div><div><div class="t">брендформанс: снижать CPL всех каналов сразу</div><div class="d">узнаваемость — предиктор продаж: каждая 4-я продажа — эффект бренда. брендформанс прогревает холодных (70% трафика!) и снижает общий CPL — но требует единого ToV и терпения.</div><span class="eff">стратегический: закладывать сейчас — пожинать в 2027</span></div></div>
+      <div class="lv"><div class="i">1</div><div><div class="t">пропущенные звонки</div><div class="d">откройте журнал телефонии. сколько клиентов дождались обратного звонка, сколько поговорили с менеджером и сколько пришли на встречу?</div></div></div>
+      <div class="lv"><div class="i">2</div><div><div class="t">правила квалификации</div><div class="d">дайте маркетингу и продажам один список обращений. разберите расхождения по каждому клиенту, которого один отдел посчитал целевым, а другой отсеял.</div></div></div>
+      <div class="lv"><div class="i">3</div><div><div class="t">реклама и агентская комиссия</div><div class="d">найдите покупателей, которые обращались напрямую до визита с агентом. проверьте условия закрепления клиента в договоре с агентством.</div></div></div>
+      <div class="lv"><div class="i">4</div><div><div class="t">путь к квартире на сайте</div><div class="d">откройте объявление с телефона. как быстро вы находите именно эту планировку, её цену и способ записаться на просмотр?</div></div></div>
+      <div class="lv"><div class="i">5</div><div><div class="t">сделки после брони</div><div class="d">отделите отказы от тех, кто ещё ждёт решения банка. повторите расчёт после закрытия этих сделок и посмотрите, насколько изменилась стоимость продажи по каналам.</div></div></div>
     </div>
   </div>
 
   <div class="section">
     <div class="sec-h"><span class="num">05</span><h2>самодиагностика: 7 вопросов</h2></div>
-    <p class="sec-d">бенчмарки работают, только когда приложены к собственной воронке. семь маркеров ниже — самые частые утечки из разделов 01–04. отметьте, что совпадает с вашей ситуацией, и запустите самодиагностику — получите вердикт и первый шаг.</p>
+    <p class="sec-d">отметьте ситуации, которые узнали. этот список помогает выбрать, с чего начать проверку. каждый пункт даёт один балл независимо от суммы расходов.</p>
     <div class="check">
       <div class="t">отметьте, что про вас</div>
       <label><input type="checkbox"><span>не знаем стоимость <b>сделки</b> по каждому каналу — считаем только цену лида</span></label>
-      <label><input type="checkbox"><span>конверсия обращения в целевой лид ниже 32% (или не измеряется)</span></label>
-      <label><input type="checkbox"><span>нет регламента перезвона по пропущенным в течение 10 минут</span></label>
-      <label><input type="checkbox"><span>не используем post-view — не знаем, сколько «агентских» сделок начались с нашей рекламы</span></label>
-      <label><input type="checkbox"><span>путь к лоту на сайте — больше 3 кликов</span></label>
-      <label><input type="checkbox"><span>конверсия лид → сделка ниже 9% (бенчмарк агентского канала)</span></label>
+      <label><input type="checkbox"><span>нет общего правила, какое обращение считать целевым</span></label>
+      <label><input type="checkbox"><span>не проверяем, перезвонил ли менеджер по пропущенному звонку</span></label>
+      <label><input type="checkbox"><span>не знаем, сколько клиентов обращались к нам напрямую до прихода с агентом</span></label>
+      <label><input type="checkbox"><span>с объявления нельзя сразу попасть в карточку выбранной квартиры</span></label>
+      <label><input type="checkbox"><span>сравниваем конверсию прямого и агентского каналов без проверки дублей</span></label>
       <label><input type="checkbox"><span>бюджет на лидген за год вырос, а число сделок — нет</span></label>
       <button class="run" id="run" type="button">запустить самодиагностику</button>
       <div class="verdict" id="verdict" hidden role="status" aria-live="polite"></div>
@@ -273,9 +274,16 @@ footer{margin-top:30px;font-size:12.5px;color:var(--b60);line-height:1.5}
     </div>
   </div>
 
-  <details class="meth">
-    <summary>методика и источники</summary>
-    <p>бенчмарки собраны из докладов форума «Движение. Недвижимость» (июнь 2026; в том числе датасеты: Profitbase — 219 застройщиков, 1,6 млн лидов, 93,8 тыс. продаж; Яндекс Недвижимость — 219 226 звонков, 382 тестовых звонка по единому сценарию; Циан × Smartis — post-view-атрибуция; idalite — 277 сайтов) и открытой аналитики (Dviga, Sostav, Движение.ру, Аналитика ДОМ.РФ). цифры — диапазоны по рынку: ваш сегмент, регион и класс проекта сдвигают их существенно, поэтому сравнивайте порядок величин, а не копейки. кейсы конверсии (например, 6,9→15,2%) — результаты конкретных проектов, не гарантия. данные Q2 2026, следующая редакция отчёта — Q4 2026.</p>
+  <details class="meth" id="metodika" open>
+    <summary>как считали показатели · методика и источники</summary>
+    <p>обзор Бюро Сучкова, декабрь 2026 года. мы сопоставили опубликованные показатели. клиентские базы разных исследований не объединяли. для каждого результата указали период наблюдений или дату публикации, когда период неизвестен.</p>
+    <p><b>стоимость лида.</b> в <a href="https://novostroikino.ru/questions/lidogeneratsiya-dlya-zastroyshchikov-kanaly-i-stoimost-lida-v-2026-godu/">обзоре «Новостройкино» от 5 марта 2026 года</a> даны ориентиры для российского рынка. отдельно показаны первое обращение и целевой лид после проверки интереса. число ЖК, распределение по городам и срок, в течение которого повторный контакт считается дублем, не приведены. московский премиум из <a href="https://www.sostav.ru/blogs/283843/80237">публикации Semantiqo</a> вынесен отдельно.</p>
+    <p><b>стоимость продажи.</b> <a href="https://artsofte.digital/experience/est-li-prodazhi-s-kanalov-bystroj-lidogeneracii">Artsofte Digital</a> сравнила холодный трафик с органическим поиском в пяти ЖК за III квартал 2025 года. города, число договоров, правила удаления дублей и срок ожидания сделки в статье не указаны. диапазон относится только к этим проектам.</p>
+    <p><b>звонки.</b> в <a href="https://www.sostav.ru/publication/pochemu-pokupatel-ne-perekhodit-k-vstreche-84979.html">исследовании Яндекс Недвижимости</a> участвовали Москва и Московская область, Петербург и Ленинградская область, Ростовская, Свердловская и Тюменская области, Башкортостан. единица наблюдения — звонок. первичные и тестовые звонки изучали отдельно. длительность ожидания перезвона в публикации не указана.</p>
+    <p><b>воронка продаж.</b> <a href="https://blog.profitbase.ru/pochiemu-rost-prodazh-novostroiek-nie-oznachaiet-vosstanovlieniie-sprosa-dannyie-profitbase-po-1-6-millionov-lidov/">Profitbase</a> изучила данные CRM 219 застройщиков России. в выборке 1,6 млн лидов и 93,8 тыс. продаж. брали компании с продажами до 2025 года и в I квартале 2025-го, минимум с 50 сделками за период, без аномальных скачков. в <a href="https://blog.profitbase.ru/content/images/2026/07/-----15.PNG">сравнении каналов</a> взят I квартал 2026 года. продажа — отдельный этап CRM после брони. правила сверки с зарегистрированными ДДУ, удаления дублей и предельный срок ожидания сделки не раскрыты. средний срок сделки не задаёт такой предел.</p>
+    <p><b>рекламные касания.</b> <a href="https://digitaldeveloper.ru/news/marketing-sales/mezhdu-marketingom-i-brokerami-insaiti-r">Игорь Балашов, Smartis</a>, и Артём Глебов, Циан, доклад «Между новостройкой и вторичкой», форум «Движение», июнь 2026 года, слайды 24–26 и 32–34. Москва и область, Петербург и область, другие регионы России. более миллиона уникальных целевых обращений и около 100 тыс. продаж квартир. учитывали первое входящее обращение с уникального номера. для звонка нужен разговор дольше минуты. для чата в слайдах указано больше трёх сообщений клиента, в статье — от трёх. окно атрибуции не ограничивали.</p>
+    <p><b>как посчитать для своего ЖК.</b> возьмите клиентов по месяцу первого обращения. объедините дубли по телефону и карточке покупателя внутри проекта, зафиксируйте канал первого контакта. запишите критерий целевого лида, например подтверждённый интерес к квартире в пределах бюджета покупателя. считайте подписанные действующие договоры отдельно от броней. выберите одинаковый срок наблюдения с даты обращения, например 90 дней, и сравнивайте только группы, для которых он уже прошёл. по каждому каналу разделите расходы на число целевых лидов, затем те же расходы на число договоров. при отсутствии договоров стоимость сделки пока неизвестна.</p>
+    <p><b>как работает <a href="diagnostika">экспресс-диагностика</a>.</b> число целевых лидов за месяц умножаем на разницу между сценарием (8% или 10%) и вашей конверсией в договор. дополнительные сделки за месяц умножаем на средний чек и на 12. отрицательную разницу приравниваем к нулю. при росте выше 60% верхнюю оценку на экране ограничиваем этой отметкой со знаком «+». это сценарий выручки при постоянном потоке обращений. пороги и данные для примера выбраны Бюро. конверсию из всех лидов Profitbase сюда не подставляем.</p>
   </details>
 
   <div class="tgrow">
@@ -292,7 +300,7 @@ footer{margin-top:30px;font-size:12.5px;color:var(--b60);line-height:1.5}
 </div>
 
 <footer>
-    <p>бенчмарк-отчёт Бюро Сучкова · данные Q2 2026 · методика и перечень источников — в блоке выше · следующая редакция — Q4 2026</p>
+    <p>бенчмарк-отчёт Бюро Сучкова · декабрь 2026 · <a href="#metodika">источники и периоды наблюдений</a></p>
     <p style="margin-top:10px"><a href="https://bureausuchkov.com/documents/policy" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">политика конфиденциальности</a></p>
    · <a href="https://suchkov.blog" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">блог Александра Сучкова</a></footer>
 </div>
@@ -306,10 +314,10 @@ let started = false;
 function upd(){
   const n = [...boxes].filter(b=>b.checked).length;
   verdict.textContent =
-    n===0 ? '0 из 7: редкий для рынка результат — явных утечек не видно. сверьте свои цифры с бенчмарками выше: самые тихие потери прячутся в атрибуции.' :
-    n<=2 ? n+' из 7: воронка в целом под контролем, но деньги уже подтекают. отмеченное чинится рычагами из раздела 04 — это дешевле, чем докупать трафик.' :
-    n<=4 ? n+' из 7: вы платите за сделку заметно больше необходимого. начните с рычагов 1–3: скорость контакта, конверсия, атрибуция.' :
-    n+' из 7: при таких утечках рост бюджета бесполезен — он только масштабирует потери. сначала диагностика воронки, потом трафик.';
+    n===0 ? '0 из 7. по этим пунктам вопросов нет. проверьте стоимость договора по каждому каналу за завершённый период.' :
+    n<=2 ? n+' из 7. проверьте отмеченные пункты на обращениях по одному ЖК.' :
+    n<=4 ? n+' из 7. начните с проверки звонков и квалификации, затем пересчитайте стоимость договора.' :
+    n+' из 7. сначала согласуйте правила учёта обращений, дублей и сделок. затем сравните каналы на одной группе клиентов.';
   verdict.hidden = false;
   next.hidden = false;
 }
